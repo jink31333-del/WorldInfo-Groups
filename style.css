@@ -1,0 +1,121 @@
+/* 世界书条目分组 */
+
+/* 编辑页上的分组栏 */
+#wig_bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 6px 2px 8px;
+}
+#wig_bar.wig_empty { display: none; }
+
+.wig_chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--SmartThemeBorderColor);
+    background: var(--black30a, rgba(0, 0, 0, 0.3));
+    color: var(--SmartThemeBodyColor);
+    font-size: calc(var(--mainFontSize) * 0.9);
+    cursor: pointer;
+    user-select: none;
+    transition: opacity 0.15s, border-color 0.15s, background-color 0.15s;
+}
+.wig_chip:hover { border-color: var(--SmartThemeQuoteColor); }
+.wig_chip small { opacity: 0.6; }
+.wig_chip .wig_chip_name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 16em; }
+.wig_chip.wig_on { border-color: var(--SmartThemeQuoteColor); }
+.wig_chip.wig_on i { color: var(--SmartThemeQuoteColor); }
+.wig_chip.wig_off { opacity: 0.6; }
+.wig_chip.wig_mixed i { color: #e1a85c; }
+.wig_chip.wig_busy { opacity: 0.4; pointer-events: none; }
+.wig_chip.wig_manage { padding: 4px 9px; opacity: 0.75; }
+
+/* 管理窗口 */
+.wig_popup { text-align: left; display: flex; flex-direction: column; gap: 8px; }
+.wig_title { margin: 0 0 2px; display: flex; align-items: center; gap: 8px; }
+.wig_hint { opacity: 0.7; font-size: calc(var(--mainFontSize) * 0.9); }
+.wig_empty_text { opacity: 0.6; padding: 18px 0; text-align: center; }
+
+.wig_groups { display: flex; flex-direction: column; gap: 6px; }
+.wig_group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 10px;
+    background: var(--black30a, rgba(0, 0, 0, 0.3));
+}
+.wig_group.wig_on { border-left: 3px solid var(--SmartThemeQuoteColor); }
+.wig_group.wig_mixed { border-left: 3px solid #e1a85c; }
+.wig_group_main { flex: 1; min-width: 0; }
+.wig_group_name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wig_group_sub { font-size: calc(var(--mainFontSize) * 0.85); opacity: 0.65; }
+.wig_group .menu_button { margin: 0; white-space: nowrap; }
+.wig_new { align-self: flex-start; margin-top: 4px; }
+
+.wig_label { font-size: calc(var(--mainFontSize) * 0.9); opacity: 0.8; }
+.wig_tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.wig_tools .wig_search { flex: 1; min-width: 160px; margin: 0; }
+.wig_tools .menu_button { margin: 0; }
+.wig_spacer { flex: 1; }
+.wig_count { opacity: 0.75; font-size: calc(var(--mainFontSize) * 0.9); }
+
+.wig_entries {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 10px;
+    max-height: 48vh;
+    overflow-y: auto;
+}
+.wig_entry {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--SmartThemeBorderColor);
+    cursor: pointer;
+}
+.wig_entry:last-child { border-bottom: none; }
+.wig_entry:hover { background: var(--white20a, rgba(255, 255, 255, 0.06)); }
+.wig_entry input { margin: 0; flex-shrink: 0; }
+.wig_entry_main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.wig_entry_title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wig_entry_keys { font-size: calc(var(--mainFontSize) * 0.8); opacity: 0.55; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wig_dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.wig_dot.is-on { background: var(--SmartThemeQuoteColor); }
+.wig_dot.is-off { background: transparent; border: 1px solid var(--SmartThemeBodyColor); opacity: 0.5; }
+.wig_tag {
+    flex-shrink: 0;
+    font-size: calc(var(--mainFontSize) * 0.75);
+    padding: 1px 7px;
+    border-radius: 999px;
+    border: 1px solid var(--SmartThemeBorderColor);
+    opacity: 0.75;
+    max-width: 8em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.wig_footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+.wig_footer .menu_button { margin: 0; }
+
+/* 弹窗里的按钮按文字宽度排，不要被挤成竖排 */
+.wig_popup .menu_button {
+    width: auto;
+    min-width: max-content;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 4px 10px;
+    flex-shrink: 0;
+}
+.wig_popup .menu_button.fa-solid { padding: 6px 9px; }
