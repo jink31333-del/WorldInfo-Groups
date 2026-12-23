@@ -57,7 +57,10 @@ async function saveGroups(name, data, groups) {
  * 不然之后在编辑页改任何条目，都会用旧副本把这次的改动盖掉。
  */
 function refreshEditor(name) {
-    if (name && name === currentBook()) ctx().reloadWorldInfoEditor(name);
+    if (!name || name !== currentBook()) return;
+    const c = ctx();
+    if (typeof c.reloadWorldInfoEditor === 'function') c.reloadWorldInfoEditor(name);
+    else if (window.jQuery) window.jQuery('#world_editor_select').trigger('change');
 }
 
 function entryTitle(entry) {
@@ -347,7 +350,10 @@ function registerCommand() {
 // ---------------------------------------------------------------- 启动
 function addButton() {
     if (document.getElementById(BTN_ID)) return true;
-    const anchor = document.getElementById('world_popup_new');
+    // 「新建条目 ＋」按钮；不同版本的酒馆里 id 可能不一样，找不到就退而求其次
+    const anchor = document.getElementById('world_popup_new')
+        || document.querySelector('#world_popup .fa-plus.menu_button')
+        || document.getElementById('world_refresh');
     if (!anchor) return false;
     const btn = document.createElement('div');
     btn.id = BTN_ID;
@@ -363,7 +369,10 @@ function addButton() {
 export function onActivate() {
     if (activated) return;
     activated = true;
-    const { eventSource, eventTypes } = ctx();
+    console.log('[世界书条目分组] 已启动');
+    const c = ctx();
+    const eventSource = c.eventSource;
+    const eventTypes = c.eventTypes || c.event_types || {};
 
     if (!addButton()) {
         // 编辑页还没画出来时晚一点再加
@@ -378,9 +387,18 @@ export function onActivate() {
         if (window.jQuery) window.jQuery(sel).on('change.wig', () => scheduleBar(400));
     }
     // 世界书有改动（包括单独点了某个条目的开关）：更新分组栏上的状态
-    eventSource.on(eventTypes.WORLDINFO_UPDATED, (name) => {
-        if (name === currentBook()) scheduleBar(250);
-    });
-    registerCommand();
+    if (eventSource && eventTypes.WORLDINFO_UPDATED) {
+        eventSource.on(eventTypes.WORLDINFO_UPDATED, (name) => {
+            if (name === currentBook()) scheduleBar(250);
+        });
+    }
+    try { registerCommand(); } catch (e) { console.warn('[世界书条目分组] 斜杠命令注册失败', e); }
     scheduleBar(800);
 }
+
+// 旧版酒馆不会调用 manifest 里的 activate，等页面加载完自己启动一次（新版里重复调用会被忽略）
+(function fallbackStart() {
+    const start = () => setTimeout(() => { try { onActivate(); } catch (e) { console.error('[世界书条目分组] 启动失败', e); } }, 1500);
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+})();
